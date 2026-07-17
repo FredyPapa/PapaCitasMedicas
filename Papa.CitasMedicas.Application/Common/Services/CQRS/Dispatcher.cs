@@ -1,0 +1,45 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using Papa.CitasMedicas.Application.Common.Contract.CQRS;
+using Papa.CitasMedicas.Application.Common.Contract.Services;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Papa.CitasMedicas.Application.Common.Services.CQRS
+{
+    public class Dispatcher : IDispatcher
+    {
+        private readonly IServiceProvider _provider;
+
+        public Dispatcher(IServiceProvider provider)
+        {
+            _provider = provider;
+        }
+
+        //Command
+        public async Task SendAsync<TCommand>(TCommand command, CancellationToken cancellationToken = default) where TCommand : ICommand
+        {
+            var handler = _provider.GetRequiredService<ICommandHandler<TCommand>>();
+            if (handler == null)
+                throw new InvalidOperationException($"No handler registered for command type {typeof(TCommand).Name}");
+            await handler.HandlerAsync(command, cancellationToken);
+        }
+
+        public async Task<TResult> SendAsync<TCommand, TResult>(TCommand command, CancellationToken cancellationToken = default) where TCommand : ICommand<TResult>
+        {
+            var handler = _provider.GetRequiredService<ICommandHandler<TCommand, TResult>>();
+            if (handler == null)
+                throw new InvalidOperationException($"No handler registered for command type {typeof(TCommand).Name}");
+            return await handler.HandlerAsync(command, cancellationToken);
+        }
+
+        //Query
+        public async Task<TResult> QueryAsync<TQuery, TResult>(TQuery query, CancellationToken cancellationToken = default) where TQuery : IQuery<TResult>
+        {
+            var handler = _provider.GetRequiredService<IQueryHandler<TQuery, TResult>>();
+            if (handler == null)
+                throw new InvalidOperationException($"No handler registered for query type {typeof(TQuery).Name}");
+            return await handler.HandleAsync(query, cancellationToken);
+        }
+    }
+}

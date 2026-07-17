@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/deploy/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Core/">
+    <Project Path="Papa.CitasMedicas.Application/Papa.CitasMedicas.Application.csproj" />
+    <Project Path="Papa.CitasMedicas.Domain/Papa.CitasMedicas.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infraestructure/">
+    <Project Path="Papa.CitasMedicas.Infraestructure/Papa.CitasMedicas.Infraestructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="Papa.CitasMedicas.API/Papa.CitasMedicas.API.csproj" />
+  </Folder>
+</Solution>

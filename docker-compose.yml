@@ -1,0 +1,17 @@
+services:
+  postgresql_clean:
+    image: postgres:15.3
+    restart: always
+    container_name: postgres_clean
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Password2026
+      POSTGRES_DB: dbcitasmedicas
+    ports:
+      - "1600:5432"
+    volumes:
+      - D:\Ejercicios\NET\volumenes:/var/lib/postgresql/data
+
+networks:
+  galaxy_arq_clean:
+    driver: bridge

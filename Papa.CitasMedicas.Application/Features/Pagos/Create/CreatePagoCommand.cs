@@ -1,0 +1,15 @@
+using Papa.CitasMedicas.Application.Common.Contract.CQRS;
+using Papa.CitasMedicas.Domain.Common;
+using System;
+
+namespace Papa.CitasMedicas.Application.Features.Pagos.Create
+{
+    public class CreatePagoCommand : ICommand<Result<Guid>>
+    {
+        public Guid CitaId { get; set; }
+        public decimal MontoValor { get; set; }
+        public string MontoMoneda { get; set; } = default!;
+        public DateTime FechaPago { get; set; }
+        public bool Confirmado { get; set; }
+    }
+}

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.9" />
+    <PackageReference Include="Scrutor" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Papa.CitasMedicas.Domain\Papa.CitasMedicas.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Features\Especialidades\" />
+    <Folder Include="Features\HorariosAtencion\" />
+    <Folder Include="Features\Medicos\" />
+    <Folder Include="Features\Pagos\" />
+    <Folder Include="Features\Citas\" />
+  </ItemGroup>
+
+</Project>

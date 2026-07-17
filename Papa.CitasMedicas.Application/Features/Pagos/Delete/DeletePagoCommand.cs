@@ -1,0 +1,11 @@
+using Papa.CitasMedicas.Application.Common.Contract.CQRS;
+using Papa.CitasMedicas.Domain.Common;
+using System;
+
+namespace Papa.CitasMedicas.Application.Features.Pagos.Delete
+{
+    public class DeletePagoCommand : ICommand<Result>
+    {
+        public Guid Id { get; set; }
+    }
+}

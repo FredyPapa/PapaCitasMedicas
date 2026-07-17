@@ -1,0 +1,24 @@
+using Papa.CitasMedicas.API.Middelware;
+using Papa.CitasMedicas.Application;
+using Papa.CitasMedicas.Infraestructure;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+
+builder.Services
+    .AddApplication()
+    .AddInfraestructure(builder.Configuration);
+
+var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
