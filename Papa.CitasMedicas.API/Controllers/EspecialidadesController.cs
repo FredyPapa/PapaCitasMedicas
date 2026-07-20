@@ -30,7 +30,7 @@ namespace Papa.CitasMedicas.API.Controllers
         public async Task<IActionResult> Post([FromBody] CreateEspecialidadCommand command)
         {
             var result = await _dispatcher.SendAsync<CreateEspecialidadCommand, Result<Guid>>(command);
-            return Ok(result);
+            return HandleResult(result);
         }
 
         [HttpPut]

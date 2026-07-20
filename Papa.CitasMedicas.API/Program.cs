@@ -2,6 +2,8 @@ using Papa.CitasMedicas.API.Middelware;
 using Papa.CitasMedicas.Application;
 using Papa.CitasMedicas.Infraestructure;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.

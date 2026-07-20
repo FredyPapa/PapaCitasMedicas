@@ -27,7 +27,7 @@ namespace Papa.CitasMedicas.Application.Features.HorariosAtencion.List
                 selector: h => new ListHorariosAtencionResponse
                 {
                     Id = h.Id,
-                    MedicoId = h.MedicoId,
+                    Medico = h.Medico.Nombres + " " + h.Medico.ApellidoPaterno + " " + h.Medico.ApellidoMaterno,
                     FechaInicio = h.Rango.Inicio,
                     FechaFin = h.Rango.Fin,
                     EstaDisponible = h.EstaDisponible

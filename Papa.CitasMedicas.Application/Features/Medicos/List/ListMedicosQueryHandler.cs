@@ -32,7 +32,7 @@ namespace Papa.CitasMedicas.Application.Features.Medicos.List
                     Nombres = m.Nombres,
                     DocumentoTipo = m.DocumentoIdentidad.Tipo,
                     DocumentoNumero = m.DocumentoIdentidad.Numero,
-                    EspecialidadId = m.EspecialidadId
+                    Especialidad = m.Especialidad.Descripcion
                 },
                 orderBy: m => m.ApellidoPaterno,
                 page: query.PageNumber,

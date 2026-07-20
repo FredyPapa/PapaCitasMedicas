@@ -6,8 +6,8 @@ namespace Papa.CitasMedicas.Application.Features.Citas.List.DTO
     public class ListCitasResponse
     {
         public Guid Id { get; set; }
-        public Guid PacienteId { get; set; }
-        public Guid MedicoId { get; set; }
+        public string Paciente { get; set; } = string.Empty;
+        public string Medico { get; set; } = string.Empty;
         public DateTime FechaInicio { get; set; }
         public DateTime FechaFin { get; set; }
         public EstadoCita EstadoCita { get; set; }

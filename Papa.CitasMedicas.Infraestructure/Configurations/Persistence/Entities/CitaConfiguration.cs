@@ -54,10 +54,23 @@ namespace Papa.CitasMedicas.Infraestructure.Configurations.Persistence.Entities
             builder.HasIndex(c => c.MedicoId);
 
             // Relaciones
+            builder.HasOne(c => c.Paciente)
+                .WithMany(p => p.Citas)
+                .HasForeignKey(c => c.PacienteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(c => c.Medico)
+                .WithMany(m => m.Citas)
+                .HasForeignKey(c => c.MedicoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasMany(c => c.Pagos)
                 .WithOne(p => p.Cita)
                 .HasForeignKey(p => p.CitaId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Navigation(c => c.Paciente).AutoInclude();
+            builder.Navigation(c => c.Medico).AutoInclude();
         }
     }
 }

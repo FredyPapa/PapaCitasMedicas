@@ -61,6 +61,8 @@ namespace Papa.CitasMedicas.Infraestructure.Configurations.Persistence.Entities
                 .HasForeignKey(m => m.EspecialidadId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.Navigation(m => m.Especialidad).AutoInclude();
+
             builder.HasMany(m => m.HorariosAtencion)
                 .WithOne(h => h.Medico)
                 .HasForeignKey(h => h.MedicoId)

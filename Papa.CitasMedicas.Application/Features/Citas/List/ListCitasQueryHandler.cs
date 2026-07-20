@@ -27,8 +27,8 @@ namespace Papa.CitasMedicas.Application.Features.Citas.List
                 selector: c => new ListCitasResponse
                 {
                     Id = c.Id,
-                    PacienteId = c.PacienteId,
-                    MedicoId = c.MedicoId,
+                    Paciente = c.Paciente.Nombres + " " + c.Paciente.ApellidoPaterno + " " + c.Paciente.ApellidoMaterno,
+                    Medico = c.Medico.Nombres + " " + c.Medico.ApellidoPaterno + " " + c.Medico.ApellidoMaterno,
                     FechaInicio = c.Horario.Inicio,
                     FechaFin = c.Horario.Fin,
                     EstadoCita = c.EstadoCita,

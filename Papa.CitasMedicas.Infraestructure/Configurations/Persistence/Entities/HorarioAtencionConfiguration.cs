@@ -39,6 +39,14 @@ namespace Papa.CitasMedicas.Infraestructure.Configurations.Persistence.Entities
 
             // Índices
             builder.HasIndex(h => h.MedicoId);
+
+            // Relaciones
+            builder.HasOne(h => h.Medico)
+                .WithMany(m => m.HorariosAtencion)
+                .HasForeignKey(h => h.MedicoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Navigation(h => h.Medico).AutoInclude();
         }
     }
 }
