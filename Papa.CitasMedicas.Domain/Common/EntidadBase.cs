@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Papa.CitasMedicas.Domain.Events.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -13,7 +14,21 @@ namespace Papa.CitasMedicas.Domain.Common
         public DateTime? FechaActualizacion { get; protected set; }
         public int? UsuarioActualizacion { get; protected set; }
 
-       
+        private readonly List<IDomainEvent> _domainEvents = new();
+        public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents;
+
+        //Aagregar Eventos de Dominio
+        public void AddDomainEvent(IDomainEvent domainEvent)
+        {
+            _domainEvents.Add(domainEvent);
+        }
+
+        //Limpiar las Entidades de los Eventos de Dominio
+        public void RemoveDomainEvent()
+        {
+            _domainEvents.Clear();
+        }
+
         protected EntidadBase()
         {
             Id = Guid.NewGuid();

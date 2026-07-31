@@ -1,6 +1,6 @@
 using Papa.CitasMedicas.Application.Common.Contract.CQRS;
 using Papa.CitasMedicas.Application.Common.Contract.Repositories;
-using Papa.CitasMedicas.Application.Common.Contract.Services;
+using Papa.CitasMedicas.Application.Common.Contract.Services.Persistence;
 using Papa.CitasMedicas.Domain.Common;
 using Papa.CitasMedicas.Domain.Entities;
 using Papa.CitasMedicas.Domain.ValueObjects;

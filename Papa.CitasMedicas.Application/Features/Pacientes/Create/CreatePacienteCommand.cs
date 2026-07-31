@@ -16,6 +16,8 @@ namespace Papa.CitasMedicas.Application.Features.Pacientes.Create
         public string DocumentoNumero { get; set; } = default!;
         public string CelularCodigoPais { get; set; } = default!;
         public string CelularNumero { get; set; } = default!;
+        public string UserName { get; set; } = default!;
+        public string Password { get; set; } = default!;
 
     }
 }

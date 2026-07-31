@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Mapster" Version="10.0.10" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.9" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
@@ -20,11 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Papa.CitasMedicas.Application\Papa.CitasMedicas.Application.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Configurations\Authentication\Context\" />
-    <Folder Include="Configurations\Authentication\Entities\" />
   </ItemGroup>
 
 </Project>

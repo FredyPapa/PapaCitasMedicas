@@ -1,7 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Papa.CitasMedicas.Application.Common.Contract.CQRS;
-using Papa.CitasMedicas.Application.Common.Contract.Services;
 using Papa.CitasMedicas.Application.Common.Services.CQRS;
+using Papa.CitasMedicas.Application.Features.Users.Create;
+using Papa.CitasMedicas.Domain.Events;
+using Papa.CitasMedicas.Domain.Events.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,6 +31,9 @@ namespace Papa.CitasMedicas.Application
                 .AsImplementedInterfaces()
                 .WithScopedLifetime()
             );
+
+            services.AddScoped<IDomainEventHandler<CreatePacienteDomainEvent>, CreateUserEventHandler>();
+
             return services;
         }
     }

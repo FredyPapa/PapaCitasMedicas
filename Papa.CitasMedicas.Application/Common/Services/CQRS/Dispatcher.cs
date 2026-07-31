@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Papa.CitasMedicas.Application.Common.Contract.CQRS;
-using Papa.CitasMedicas.Application.Common.Contract.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;

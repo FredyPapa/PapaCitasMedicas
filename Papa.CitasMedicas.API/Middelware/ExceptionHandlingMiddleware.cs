@@ -20,6 +20,11 @@ namespace Papa.CitasMedicas.API.Middelware
             {
                 await _next(context);
             }
+            catch (ApplicationException ex)
+            {
+                _logger.LogError(ex, "{0} {0}", "hubo un error en la aplicación", ex.Message);
+                await HandleApplicationExceptionAsync(context, ex);
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "{0} {0}", "hubo un error inesperado", ex.Message);
@@ -33,6 +38,21 @@ namespace Papa.CitasMedicas.API.Middelware
             context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
 
             var response = Result.Failure("Ocurrió un error inesperado.");
+
+            var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+            });
+
+            return context.Response.WriteAsync(json);
+        }
+
+        private Task HandleApplicationExceptionAsync(HttpContext context, Exception exception)
+        {
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+
+            var response = Result.Failure(exception.Message);
 
             var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
             {

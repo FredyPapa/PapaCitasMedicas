@@ -1,9 +1,8 @@
-﻿using Papa.CitasMedicas.Application.Common.Contract.CQRS;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Papa.CitasMedicas.Application.Common.Contract.Services
+namespace Papa.CitasMedicas.Application.Common.Contract.CQRS
 {
     public interface IDispatcher
     {

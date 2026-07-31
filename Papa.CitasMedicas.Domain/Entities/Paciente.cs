@@ -1,4 +1,5 @@
 using Papa.CitasMedicas.Domain.Common;
+using Papa.CitasMedicas.Domain.Events;
 using Papa.CitasMedicas.Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
@@ -29,7 +30,9 @@ namespace Papa.CitasMedicas.Domain.Entities
             string apellidoMaterno,
             string nombres,
             string? correo,
-            NumeroCelular numeroCelular)
+            NumeroCelular numeroCelular, 
+            string user, 
+            string password)
         {
             DocumentoIdentidad = documentoIdentidad;
             ApellidoPaterno = apellidoPaterno;
@@ -37,6 +40,9 @@ namespace Papa.CitasMedicas.Domain.Entities
             Nombres = nombres;
             Correo = correo;
             NumeroCelular = numeroCelular;
+
+            //
+            AddDomainEvent(new CreatePacienteDomainEvent(Id,$"{ApellidoPaterno} {ApellidoMaterno}, {Nombres}", user, "Paciente", password, Correo));
         }
 
         //Método de Fábrica (Factory)
@@ -46,7 +52,9 @@ namespace Papa.CitasMedicas.Domain.Entities
             string apellidoMaterno,
             string nombres,
             string? correo,
-            NumeroCelular numeroCelular)
+            NumeroCelular numeroCelular, 
+            string user, 
+            string password)
         {
             if (documentoIdentidad is null)
                 return Result.Failure<Paciente>("El documento de identidad no puede ser nulo.");
@@ -63,7 +71,7 @@ namespace Papa.CitasMedicas.Domain.Entities
             if (numeroCelular is null)
                 return Result.Failure<Paciente>("El número de celular no puede ser nulo.");
 
-            return Result.Success(new Paciente(documentoIdentidad, apellidoPaterno, apellidoMaterno, nombres, correo, numeroCelular));
+            return Result.Success(new Paciente(documentoIdentidad, apellidoPaterno, apellidoMaterno, nombres, correo, numeroCelular, user, password));
         }
 
         //Actualizar

@@ -1,6 +1,6 @@
 ﻿using Papa.CitasMedicas.Application.Common.Contract.CQRS;
 using Papa.CitasMedicas.Application.Common.Contract.Repositories;
-using Papa.CitasMedicas.Application.Common.Contract.Services;
+using Papa.CitasMedicas.Application.Common.Contract.Services.Persistence;
 using Papa.CitasMedicas.Domain.Common;
 using Papa.CitasMedicas.Domain.Entities;
 using Papa.CitasMedicas.Domain.ValueObjects;
@@ -39,7 +39,7 @@ namespace Papa.CitasMedicas.Application.Features.Pacientes.Create
             if (!celular.IsSuccess) return Result.Failure<Guid>(celular.Message!);
 
             //
-            var paciente = Paciente.Crear(documento.Value!, command.ApellidoPaterno, command.ApellidoMaterno, command.Nombres, command.Correo, celular.Value!);
+            var paciente = Paciente.Crear(documento.Value!, command.ApellidoPaterno, command.ApellidoMaterno, command.Nombres, command.Correo, celular.Value!, command.UserName, command.Password);
             if (!paciente.IsSuccess) return Result.Failure<Guid>(paciente.Message!);
 
             await _repository.AddAsync(paciente.Value!);

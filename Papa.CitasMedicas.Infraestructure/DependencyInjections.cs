@@ -2,14 +2,16 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Papa.CitasMedicas.Application.Common.Contract.Repositories;
-using Papa.CitasMedicas.Application.Common.Contract.Services;
+using Papa.CitasMedicas.Application.Common.Contract.Services.Auth;
+using Papa.CitasMedicas.Application.Common.Contract.Services.Persistence;
+using Papa.CitasMedicas.Infraestructure.Adapters.Repositories;
+using Papa.CitasMedicas.Infraestructure.Adapters.Services.Auth;
+using Papa.CitasMedicas.Infraestructure.Configurations.Authentication.Context;
 using Papa.CitasMedicas.Infraestructure.Configurations.Persistence.Context;
 using Papa.CitasMedicas.Infraestructure.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
-
-using Papa.CitasMedicas.Infraestructure.Adapters.Repositories;
 
 namespace Papa.CitasMedicas.Infraestructure
 {
@@ -21,14 +23,23 @@ namespace Papa.CitasMedicas.Infraestructure
             {
                 options.UseNpgsql(configuration.GetConnectionString("DbCitasMedicas"));
             });
+            services.AddDbContext<AuthDbContext>(options =>
+            {
+                options.UseNpgsql(configuration.GetConnectionString("DbCitasMedicas"));
+            });
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            //
             services.AddScoped<IPacienteRepository, PacienteRepository>();
             services.AddScoped<IEspecialidadRepository, EspecialidadRepository>();
             services.AddScoped<IMedicoRepository, MedicoRepository>();
             services.AddScoped<IHorarioAtencionRepository, HorarioAtencionRepository>();
             services.AddScoped<ICitaRepository, CitaRepository>();
             services.AddScoped<IPagoRepository, PagoRepository>();
+            //
+            services.AddScoped<IUserService, UserService>();
+            //
+            services.AddScoped<DomainEventDispatcher>();
 
             return services;
         }

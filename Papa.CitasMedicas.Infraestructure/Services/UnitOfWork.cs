@@ -1,4 +1,4 @@
-﻿using Papa.CitasMedicas.Application.Common.Contract.Services;
+﻿using Papa.CitasMedicas.Application.Common.Contract.Services.Persistence;
 using Papa.CitasMedicas.Infraestructure.Configurations.Persistence.Context;
 using System;
 using System.Collections.Generic;
@@ -9,14 +9,17 @@ namespace Papa.CitasMedicas.Infraestructure.Services
     public sealed class UnitOfWork : IUnitOfWork
     {
         private readonly CitasMedicasDbContext _context;
+        private readonly DomainEventDispatcher _dispatcher;
 
-        public UnitOfWork(CitasMedicasDbContext context)
+        public UnitOfWork(CitasMedicasDbContext context, DomainEventDispatcher dispatcher)
         {
             _context = context;
+            _dispatcher = dispatcher;
         }
 
         public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
+            await _dispatcher.DispatcherEventAsync(_context);
             return await _context.SaveChangesAsync(cancellationToken);
         }
     }

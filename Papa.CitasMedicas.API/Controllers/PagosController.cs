@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Papa.CitasMedicas.Application.Common.Contract.Services;
+using Papa.CitasMedicas.Application.Common.Contract.CQRS;
 using Papa.CitasMedicas.Application.Common.DTO;
 using Papa.CitasMedicas.Application.Features.Pagos.Create;
 using Papa.CitasMedicas.Application.Features.Pagos.Delete;
