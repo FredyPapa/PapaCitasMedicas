@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Papa.CitasMedicas.Application.Common.Contract.CQRS;
 using Papa.CitasMedicas.Application.Common.Services.CQRS;
 using Papa.CitasMedicas.Application.Features.Users.Create;
@@ -39,6 +39,8 @@ namespace Papa.CitasMedicas.Application
                 .AsImplementedInterfaces()
                 .WithScopedLifetime()
             );
+
+            services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
             services.AddScoped<IDomainEventHandler<CreatePacienteDomainEvent>, CreateUserEventHandler>();
 
