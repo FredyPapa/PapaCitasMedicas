@@ -17,7 +17,7 @@ namespace Papa.CitasMedicas.Infraestructure.Services
             _serviceProvider = serviceProvider;
         }
 
-        public async Task DispatcherEventAsync(DbContext context)
+        public async Task<Result> DispatcherEventAsync(DbContext context)
         {
             //Obtenemos las entidades que tienen eventos de dominio
             var entities = context.ChangeTracker
@@ -31,16 +31,24 @@ namespace Papa.CitasMedicas.Infraestructure.Services
             //Limpiamos los eventos de dominio de las entidades
             entities.ForEach(e => e.Entity.RemoveDomainEvent());
 
-            foreach(var e in events)
+            foreach (var e in events)
             {
                 var handlerType = typeof(IDomainEventHandler<>).MakeGenericType(e.GetType());
                 var handlers = _serviceProvider.GetServices(handlerType);
-                foreach(var handler in handlers)
+                foreach (var handler in handlers)
                 {
                     var method = handlerType.GetMethod("HandlerAsync");
-                    await (Task)method!.Invoke(handler, new object[] { e })!;
+                    var result = await (Task<Result>)method!.Invoke(handler, new object[] { e })!;
+
+                    if (result.IsFailure)
+                    {
+                        return result;
+                    }
                 }
             }
+
+            return Result.Success();
+
         }
     }
 }

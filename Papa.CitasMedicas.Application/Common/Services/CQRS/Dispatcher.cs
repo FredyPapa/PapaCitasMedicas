@@ -29,7 +29,18 @@ namespace Papa.CitasMedicas.Application.Common.Services.CQRS
             var handler = _provider.GetRequiredService<ICommandHandler<TCommand, TResult>>();
             if (handler == null)
                 throw new InvalidOperationException($"No handler registered for command type {typeof(TCommand).Name}");
-            return await handler.HandlerAsync(command, cancellationToken);
+
+            //Validator
+            var behavior = _provider.GetService<IEnumerable<IPipelineBehavior<TCommand, TResult>>>()?.ToArray() ?? Enumerable.Empty<IPipelineBehavior<TCommand, TResult>>();
+
+            RequestHandlerDelegate<TResult> handlerDelegate = () => handler.HandlerAsync(command, cancellationToken);
+
+            var pipeline = behavior.Reverse().Aggregate(handlerDelegate, (next, behavior) =>
+            {
+                return () => behavior.HandlerAsync(command, cancellationToken, next);
+            });
+
+            return await pipeline();
         }
 
         //Query

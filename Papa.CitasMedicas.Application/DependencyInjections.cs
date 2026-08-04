@@ -30,6 +30,14 @@ namespace Papa.CitasMedicas.Application
                 .AddClasses(classes => classes.AssignableTo(typeof(IQueryHandler<,>)))
                 .AsImplementedInterfaces()
                 .WithScopedLifetime()
+
+                .AddClasses(classes => classes.AssignableTo(typeof(IValidator<>)))
+                .AsImplementedInterfaces()
+                .WithScopedLifetime()
+
+                .AddClasses(classes => classes.AssignableTo(typeof(IPipelineBehavior<,>)))
+                .AsImplementedInterfaces()
+                .WithScopedLifetime()
             );
 
             services.AddScoped<IDomainEventHandler<CreatePacienteDomainEvent>, CreateUserEventHandler>();

@@ -44,7 +44,12 @@ namespace Papa.CitasMedicas.Application.Features.HorariosAtencion.Create
                 return Result.Failure<Guid>(horarioResult.Message!);
 
             await _repository.AddAsync(horarioResult.Value!);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (saveResult.IsFailure)
+                return Result.Failure<Guid>(saveResult.Errors!);
 
             return Result.Success(horarioResult.Value!.Id);
         }

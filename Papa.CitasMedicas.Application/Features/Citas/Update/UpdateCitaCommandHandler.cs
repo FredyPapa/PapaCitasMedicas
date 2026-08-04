@@ -49,9 +49,14 @@ namespace Papa.CitasMedicas.Application.Features.Citas.Update
             if (!updateResult.IsSuccess)
                 return Result.Failure(updateResult.Message!);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Result.Success("La cita fue actualizada.");
+            if (saveResult.IsFailure)
+                return Result.Failure(saveResult.Message!);
+
+            return Result.Success("La cita fue actualizada");
+
         }
     }
 }

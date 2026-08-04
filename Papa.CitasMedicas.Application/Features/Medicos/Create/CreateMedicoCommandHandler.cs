@@ -39,7 +39,12 @@ namespace Papa.CitasMedicas.Application.Features.Medicos.Create
                 return Result.Failure<Guid>(medicoResult.Message!);
 
             await _repository.AddAsync(medicoResult.Value!);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (saveResult.IsFailure)
+                return Result.Failure<Guid>(saveResult.Errors!);
 
             return Result.Success(medicoResult.Value!.Id);
         }

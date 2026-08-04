@@ -46,7 +46,12 @@ namespace Papa.CitasMedicas.Application.Features.Citas.Create
                 return Result.Failure<Guid>(citaResult.Message!);
 
             await _repository.AddAsync(citaResult.Value!);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (saveResult.IsFailure)
+                return Result.Failure<Guid>(saveResult.Errors!);
 
             return Result.Success(citaResult.Value!.Id);
         }

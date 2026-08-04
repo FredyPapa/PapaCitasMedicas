@@ -34,9 +34,15 @@ namespace Papa.CitasMedicas.Application.Features.Especialidades.Create
                 return Result.Failure<Guid>(especialidadResult.Message!);
 
             await _repository.AddAsync(especialidadResult.Value!);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (saveResult.IsFailure)
+                return Result.Failure<Guid>(saveResult.Errors!);
 
             return Result.Success(especialidadResult.Value!.Id);
+
         }
     }
 }

@@ -26,7 +26,11 @@ namespace Papa.CitasMedicas.Application.Features.Medicos.Delete
 
             medico.Eliminar();
 
-            await _unitOfWork.SaveChangesAsync();
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync();
+
+            if (saveResult.IsFailure)
+                return Result.Failure(saveResult.Message!);
 
             return Result.Success("Se eliminó el médico.");
         }

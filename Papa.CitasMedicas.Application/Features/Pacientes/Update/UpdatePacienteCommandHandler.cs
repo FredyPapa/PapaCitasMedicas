@@ -55,9 +55,14 @@ namespace Papa.CitasMedicas.Application.Features.Pacientes.Update
             if (!pacienteActualizado.IsSuccess) return Result.Failure(pacienteActualizado.Message!);
 
             //3. Guardar los cambios en la base de datos - Unitofwork
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            if (saveResult.IsFailure)
+                return Result.Failure(saveResult.Message!);
 
             return Result.Success("El paciente fue actualizado");
+
         }
     }
 }

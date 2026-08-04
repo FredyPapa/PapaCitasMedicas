@@ -47,9 +47,14 @@ namespace Papa.CitasMedicas.Application.Features.HorariosAtencion.Update
             if (!updateResult.IsSuccess)
                 return Result.Failure(updateResult.Message!);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            return Result.Success("El horario de atención fue actualizado.");
+            if (saveResult.IsFailure)
+                return Result.Failure(saveResult.Message!);
+
+            return Result.Success("El horario de atención fue actualizado");
+
         }
     }
 }

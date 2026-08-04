@@ -29,9 +29,14 @@ namespace Papa.CitasMedicas.Application.Features.Pacientes.Delete
             paciente.Eliminar();
 
             //3. Guardar los cambios en la base de datos
-            await _unitOfWork.SaveChangesAsync();
+            //Unit Of Work
+            var saveResult = await _unitOfWork.SaveChangesAsync();
 
-            return Result.Success("Se eliminó el paciente");
+            if (saveResult.IsFailure)
+                return Result.Failure(saveResult.Message!);
+
+            return Result.Success("Se eliminó el paciente.");
+
         }
     }
 }

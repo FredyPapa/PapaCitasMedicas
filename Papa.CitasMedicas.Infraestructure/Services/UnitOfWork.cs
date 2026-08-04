@@ -1,4 +1,5 @@
 ﻿using Papa.CitasMedicas.Application.Common.Contract.Services.Persistence;
+using Papa.CitasMedicas.Domain.Common;
 using Papa.CitasMedicas.Infraestructure.Configurations.Persistence.Context;
 using System;
 using System.Collections.Generic;
@@ -17,10 +18,18 @@ namespace Papa.CitasMedicas.Infraestructure.Services
             _dispatcher = dispatcher;
         }
 
-        public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        public async Task<Result<int>> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
-            await _dispatcher.DispatcherEventAsync(_context);
-            return await _context.SaveChangesAsync(cancellationToken);
+            var eventResult = await _dispatcher.DispatcherEventAsync(_context);
+
+            if (eventResult.IsFailure)
+            {
+                return Result.Failure<int>(eventResult.Errors!);
+            }
+
+            var changes = await _context.SaveChangesAsync(cancellationToken);
+            return Result.Success(changes);
+
         }
     }
 }
