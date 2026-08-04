@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Papa.CitasMedicas.Application.Common.Contract.CQRS;
@@ -15,6 +16,7 @@ namespace Papa.CitasMedicas.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class PacientesController : BaseController
     {
         private readonly IDispatcher _dispatcher;

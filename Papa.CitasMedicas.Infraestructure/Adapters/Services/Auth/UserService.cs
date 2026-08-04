@@ -27,5 +27,31 @@ namespace Papa.CitasMedicas.Infraestructure.Adapters.Services.Auth
 
             return response.Succeeded ? Result.Success() : Result.Failure(response.Errors.Select(e => e.Description));
         }
+
+        public async Task<Result<User>> FindByUserNameAsync(string userName)
+        {
+            var result = await _userManager.FindByNameAsync(userName);
+
+            if (result is null) return Result.Failure<User>("Usuario no encontrado");
+
+            var role = await _userManager.GetRolesAsync(result);
+
+            var user = User.Crear(
+                result.UserName!,
+                result.PasswordHash!,
+                result.PacienteFullName,
+                result.Email!,
+                result.PacienteId,
+                result.Id,
+                role.First());
+
+            return Result.Success(user.Value!);
+        }
+
+        public async Task<bool> CheckPasswordAsync(User user, string password)
+        {
+            var result = user.Adapt<UserIdentity>();
+            return await _userManager.CheckPasswordAsync(result, password);
+        }
     }
 }

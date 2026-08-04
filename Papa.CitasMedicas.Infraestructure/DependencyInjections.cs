@@ -38,6 +38,7 @@ namespace Papa.CitasMedicas.Infraestructure
             services.AddScoped<IPagoRepository, PagoRepository>();
             //
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IAuthService, AuthService>();
             //
             services.AddScoped<DomainEventDispatcher>();
 

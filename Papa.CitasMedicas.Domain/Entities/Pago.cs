@@ -9,7 +9,7 @@ namespace Papa.CitasMedicas.Domain.Entities
     public class Pago : EntidadBase
     {
         public Guid CitaId { get; private set; }
-        public Cita Cita { get; private set; }
+        public Cita Cita { get; private set; } = null!;
         public Importe Monto { get; private set; } = null!;
         public DateTime FechaPago { get; private set; }
         public bool Confirmado { get; private set; }

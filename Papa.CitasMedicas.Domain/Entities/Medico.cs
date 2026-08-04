@@ -15,7 +15,7 @@ namespace Papa.CitasMedicas.Domain.Entities
         public string ApellidoMaterno { get; private set; } = null!;
         public string Nombres { get; private set; } = null!;
         public Guid EspecialidadId { get; private set; }
-        public Especialidad Especialidad { get; private set; }
+        public Especialidad Especialidad { get; private set; } = null!;
 
         //Propiedades de Navegación
         private readonly List<HorarioAtencion> _horariosAtencion = new();

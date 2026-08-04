@@ -10,7 +10,7 @@ namespace Papa.CitasMedicas.Domain.Entities
     {
         //Atributos
         public Guid MedicoId { get; private set; }
-        public Medico Medico { get; private set; }
+        public Medico Medico { get; private set; } = null!;
         public RangoTiempo Rango { get; private set; } = null!;
         public bool EstaDisponible { get; private set; }
 

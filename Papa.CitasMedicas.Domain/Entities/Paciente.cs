@@ -42,7 +42,7 @@ namespace Papa.CitasMedicas.Domain.Entities
             NumeroCelular = numeroCelular;
 
             //
-            AddDomainEvent(new CreatePacienteDomainEvent(Id,$"{ApellidoPaterno} {ApellidoMaterno}, {Nombres}", user, "Paciente", password, Correo));
+            AddDomainEvent(new CreatePacienteDomainEvent(Id,$"{ApellidoPaterno} {ApellidoMaterno}, {Nombres}", user, "Paciente", password, Correo ?? string.Empty));
         }
 
         //Método de Fábrica (Factory)

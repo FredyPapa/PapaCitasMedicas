@@ -11,9 +11,9 @@ namespace Papa.CitasMedicas.Domain.Entities
     {
         //Atributos
         public Guid PacienteId { get; private set; }
-        public Paciente Paciente { get; private set; }
+        public Paciente Paciente { get; private set; } = null!;
         public Guid MedicoId { get; private set; }
-        public Medico Medico { get; private set; }
+        public Medico Medico { get; private set; } = null!;
         public RangoTiempo Horario { get; private set; } = null!;
         public EstadoCita EstadoCita { get; private set; }
         public decimal Costo { get; private set; }

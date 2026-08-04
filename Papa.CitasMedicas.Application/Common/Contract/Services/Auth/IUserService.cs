@@ -9,5 +9,7 @@ namespace Papa.CitasMedicas.Application.Common.Contract.Services.Auth
     public interface IUserService
     {
         Task<Result> CreateAsync(User user);
+        Task<Result<User>> FindByUserNameAsync(string userName);
+        Task<bool> CheckPasswordAsync(User user, string password);
     }
 }
