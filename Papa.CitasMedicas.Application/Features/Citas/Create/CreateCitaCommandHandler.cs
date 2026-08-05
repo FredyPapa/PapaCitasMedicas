@@ -14,16 +14,34 @@ namespace Papa.CitasMedicas.Application.Features.Citas.Create
     public class CreateCitaCommandHandler : ICommandHandler<CreateCitaCommand, Result<Guid>>
     {
         private readonly ICitaRepository _repository;
+        private readonly IPacienteRepository _pacienteRepository;
+        private readonly IMedicoRepository _medicoRepository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateCitaCommandHandler(ICitaRepository repository, IUnitOfWork unitOfWork)
+        public CreateCitaCommandHandler(
+            ICitaRepository repository, 
+            IPacienteRepository pacienteRepository,
+            IMedicoRepository medicoRepository,
+            IUnitOfWork unitOfWork)
         {
             _repository = repository;
+            _pacienteRepository = pacienteRepository;
+            _medicoRepository = medicoRepository;
             _unitOfWork = unitOfWork;
         }
 
         public async Task<Result<Guid>> HandlerAsync(CreateCitaCommand command, CancellationToken cancellationToken = default)
         {
+            // Validar si el paciente existe
+            var paciente = await _pacienteRepository.GetByIdAsync(command.PacienteId);
+            if (paciente == null)
+                return Result.Failure<Guid>("El paciente no existe.");
+
+            // Validar si el médico existe
+            var medico = await _medicoRepository.GetByIdAsync(command.MedicoId);
+            if (medico == null)
+                return Result.Failure<Guid>("El médico no existe.");
+
             // Validar si el médico ya tiene otra cita activa a la misma hora o si se cruzan los horarios
             var citaSolapada = await _repository.FindByPredicateAsync(c =>
                 c.MedicoId == command.MedicoId &&

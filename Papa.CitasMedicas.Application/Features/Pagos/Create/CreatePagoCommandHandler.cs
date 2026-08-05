@@ -13,16 +13,23 @@ namespace Papa.CitasMedicas.Application.Features.Pagos.Create
     public class CreatePagoCommandHandler : ICommandHandler<CreatePagoCommand, Result<Guid>>
     {
         private readonly IPagoRepository _repository;
+        private readonly ICitaRepository _citaRepository;
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreatePagoCommandHandler(IPagoRepository repository, IUnitOfWork unitOfWork)
+        public CreatePagoCommandHandler(IPagoRepository repository, ICitaRepository citaRepository, IUnitOfWork unitOfWork)
         {
             _repository = repository;
+            _citaRepository = citaRepository;
             _unitOfWork = unitOfWork;
         }
 
         public async Task<Result<Guid>> HandlerAsync(CreatePagoCommand command, CancellationToken cancellationToken = default)
         {
+            // Validar si la cita existe
+            var cita = await _citaRepository.GetByIdAsync(command.CitaId);
+            if (cita == null)
+                return Result.Failure<Guid>("La cita no existe.");
+
             var montoResult = Importe.Crear(command.MontoMoneda, command.MontoValor);
             if (!montoResult.IsSuccess)
                 return Result.Failure<Guid>(montoResult.Message!);
