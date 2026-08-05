@@ -28,6 +28,14 @@ namespace Papa.CitasMedicas.Infraestructure
                 options.UseNpgsql(configuration.GetConnectionString("DbCitasMedicas"));
             });
 
+            services.Scan(p => p
+                .FromAssembliesOf(typeof(IPacienteRepository), typeof(UnitOfWork), typeof(AuthService))
+                .AddClasses(cls => cls.Where(p => p.Name.EndsWith("Repository") || p.Name.EndsWith("UnitOfWork") || p.Name.EndsWith("Service")))
+                .UsingRegistrationStrategy(Scrutor.RegistrationStrategy.Skip)
+                .AsImplementedInterfaces()
+                .WithScopedLifetime());
+
+            /*
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             //
             services.AddScoped<IPacienteRepository, PacienteRepository>();
@@ -39,6 +47,7 @@ namespace Papa.CitasMedicas.Infraestructure
             //
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IAuthService, AuthService>();
+            */
             //
             services.AddScoped<DomainEventDispatcher>();
 
